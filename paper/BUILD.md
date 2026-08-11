@@ -49,8 +49,19 @@ The editorial source head
 The accepted PDF is artifact `9092130926` from PDF job `93703718586`; its
 exact archive, log, source, and PDF identities are recorded in
 `PDF_PREFLIGHT.md`.
-The workflow does not run the mathematical verifier and does not authorize
-public release.
+The workflow does not run the mathematical verifier. Public release requires
+the separate evidence and scoped-Lean workflows plus the release gates.
+
+## Public-main rebuild
+
+After visibility changed, public `main` commit
+`e2ce424dca7f9c8c4f405f3d809d866568dc874f` passed evidence run
+`31524836315`, PDF run `31524952952`, and scoped-Lean run `31525063843`.
+The PDF run produced artifact `9114593166`, archive SHA-256
+`d2abb215c1d31e5b19f5b3873554b57a51e698e3a6ca5b2baf1aa038063bf4be`.
+Its rebuilt PDF differs bytewise only through ordinary build metadata; all nine
+180-DPI page renders are pixel-identical to the tracked audited PDF, and the
+fresh log contains none of the workflow's forbidden TeX diagnostics.
 
 ## Completed post-build checks
 

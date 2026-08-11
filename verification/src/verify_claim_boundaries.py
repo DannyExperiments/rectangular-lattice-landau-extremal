@@ -85,7 +85,9 @@ def main() -> None:
             "DANNYEXPERIMENTS_APPROVED",
             "NO_REPOSITORY_WIDE_LICENSE__ALL_RIGHTS_RESERVED",
             "FORMALIZATION_PARTIAL",
-            "PENDING_HUMAN_VISIBILITY_APPROVAL",
+            "CLEAN_ROOT_PASS",
+            "PASS_EXACT_MAIN",
+            "V1_RELEASE_AUTHORIZED__PUBLICATION_PENDING",
             "does not determine the full Landau constant",
         ),
     )
@@ -95,7 +97,7 @@ def main() -> None:
     )
     require(
         "CITATION.cff",
-        ('name: "DannyExperiments"', "version: 1.0.0"),
+        ('name: "DannyExperiments"', "version: 1.0.0", "date-released: 2026-08-11"),
     )
     forbid_tree(
         (
@@ -110,8 +112,26 @@ def main() -> None:
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     visible = re.sub(r"<!--.*?-->", "", readme, flags=re.DOTALL)
-    if "badge.svg" in visible:
-        raise SystemExit("CLAIM_BOUNDARY_FAIL active badge before public-main gate")
+    expected_badges = (
+        "actions/workflows/verify.yml/badge.svg?branch=main",
+        "actions/workflows/pdf.yml/badge.svg?branch=main",
+        "actions/workflows/lean.yml/badge.svg?branch=main",
+    )
+    for badge in expected_badges:
+        if visible.count(badge) != 1:
+            raise SystemExit(
+                f"CLAIM_BOUNDARY_FAIL authorized badge count for {badge!r}"
+            )
+        visible = visible.replace(badge, "", 1)
+    if "badge.svg" in visible or "<img" in visible.lower():
+        raise SystemExit("CLAIM_BOUNDARY_FAIL unauthorized active badge")
+    for stale in (
+        "PENDING_HUMAN_VISIBILITY_APPROVAL",
+        "CLEAN_ROOT_REQUIRED",
+        "Activate only after the corresponding workflows pass on public `main`",
+    ):
+        if stale in readme or stale in (ROOT / "STATUS.md").read_text(encoding="utf-8"):
+            raise SystemExit(f"CLAIM_BOUNDARY_FAIL stale public-state token {stale!r}")
     link_count = verify_local_links()
     print(f"LOCAL_MARKDOWN_LINKS: PASS_{link_count}")
     print("CLAIM_BOUNDARIES: PASS")

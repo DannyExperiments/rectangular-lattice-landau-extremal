@@ -14,6 +14,7 @@ The five payloads named by `RELEASE_ASSET_SHA256SUMS.txt` are:
 - `release/EVIDENCE_BUNDLE.zip`, staged as
   `rectangular-lattice-landau-extremal-public-evidence-v1.0.0.zip`.
 
-No tag, immutable GitHub release, DOI, or external notice is claimed until the
-clean-history public-candidate gate, public-main workflows, branch protection,
-and explicit visibility approval are complete.
+The clean-history public-candidate gate, explicit visibility approval, and all
+three public-`main` workflows have passed. No tag, immutable GitHub release,
+DOI, or external notice is claimed until the protected metadata closure lands
+and the exact six release files are staged and independently hash-checked.

@@ -26,6 +26,6 @@ permanently private evidence case.
 Repository authorship follows the established `DannyExperiments` convention.
 No repository-wide reuse license is granted; all rights are reserved.
 
-Publication state: pending clean-history public release. Replace this line with
-the exact final commit, tag, workflow runs, release ID, and publication time
-before publishing Version 1.0.0.
+Version 1.0.0 is published only from the final protected-`main` commit recorded
+by the immutable GitHub release. The release page supplies the exact tag,
+commit, asset digests, release ID, and authoritative publication timestamp.

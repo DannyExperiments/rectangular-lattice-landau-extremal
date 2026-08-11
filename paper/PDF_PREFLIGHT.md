@@ -25,6 +25,24 @@ The pinned private workflow used `latexmk`/pdfTeX and BibTeX. It completed
 without undefined references or citations, multiply defined labels, overfull
 or underfull boxes, or TeX errors.
 
+## Public-main reconstruction
+
+| Field | Exact value |
+|---|---|
+| Public `main` source commit | `e2ce424dca7f9c8c4f405f3d809d866568dc874f` |
+| GitHub Actions PDF run | `31524952952` |
+| Job | `93890874646` |
+| Artifact | `9114593166` |
+| Artifact ZIP digest | `d2abb215c1d31e5b19f5b3873554b57a51e698e3a6ca5b2baf1aa038063bf4be` |
+| Rebuilt PDF SHA-256 | `4dfc2a052e4e0f07b6676e47096e5505afa29cffbde231880d5ac3ae3226e6f3` |
+| Build-log SHA-256 | `fb647b6839e122b0d26214b046ed3a87aebb8e0f5989c83c69ee171dfe37a67f` |
+
+The authenticated artifact download matched GitHub's digest. Its nine
+180-DPI page renders are pixel-identical to the tracked PDF's renders. The
+byte-level PDF difference is confined to ordinary build metadata; the rebuilt
+PDF remains nine-page A4 with blank author/title/subject/keywords, no
+encryption, forms, or JavaScript, and its log contains no forbidden diagnostic.
+
 ## Structural and metadata inspection
 
 - nine A4 pages, PDF 1.7, 304,342 bytes;
@@ -60,6 +78,7 @@ pdfTeX executions.
 
 ```text
 TEX_COMPILE_PRIVATE_CI_PASS
+TEX_COMPILE_PUBLIC_MAIN_CI_PASS
 PDF_PAGE_COUNT: 9
 PDF_PAGE_SIZE: A4
 PDF_VISUAL_PREFLIGHT: PASS_9_OF_9

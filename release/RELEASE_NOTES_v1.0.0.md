@@ -26,6 +26,8 @@ permanently private evidence case.
 Repository authorship follows the established `DannyExperiments` convention.
 No repository-wide reuse license is granted; all rights are reserved.
 
-Version 1.0.0 is published only from the final protected-`main` commit recorded
-by the immutable GitHub release. The release page supplies the exact tag,
-commit, asset digests, release ID, and authoritative publication timestamp.
+Immutable Version 1.0.0 was published from protected-`main` commit
+`a944eff1c43d9436ccf91388f088c6c7cf2bafa1` on 2026-08-11. Its release ID is
+`368809674`. The archived version DOI is `10.5281/zenodo.21893919`, and its
+concept DOI is `10.5281/zenodo.21893918`. This current-main metadata update
+does not alter the immutable tag or any release asset.

@@ -3,6 +3,7 @@
 [![Verify public evidence](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/verify.yml)
 [![PDF build](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/pdf.yml)
 [![Partial finite-geometry Lean check](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/lean.yml)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21893918-blue.svg)](https://doi.org/10.5281/zenodo.21893918)
 
 ## Problem and answer
 
@@ -70,11 +71,17 @@ made.
 
 ## Release status
 
-This is the clean-history public release candidate assembled from a permanently
-private evidence case. Raw conversations, receipts, private audit packets, and
-unrestricted logs are excluded. All three scoped workflows passed on public
+This clean-history public repository was assembled from a permanently private
+evidence case. Raw conversations, receipts, private audit packets, and
+unrestricted logs are excluded. All three scoped workflows pass on public
 `main`; the Lean badge covers only finite 184-box geometry, not the analytic
 theorem. Repository authorship follows the established `DannyExperiments`
 convention. No repository-wide reuse license is granted; all rights are
-reserved. The immutable Version 1.0.0 release is the next gate; DOI deposit and
-external notice remain separate steps. See [STATUS.md](STATUS.md).
+reserved.
+
+The exact release is archived as the
+[immutable GitHub Version 1.0.0 release](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/releases/tag/v1.0.0)
+and at the [version DOI](https://doi.org/10.5281/zenodo.21893919). The
+[concept DOI](https://doi.org/10.5281/zenodo.21893918) represents all Zenodo
+versions. External problem-page notice remains a separate, uncompleted gate.
+See [STATUS.md](STATUS.md).

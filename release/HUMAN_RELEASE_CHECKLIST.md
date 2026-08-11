@@ -13,6 +13,6 @@
 - [x] Human confirms visibility change.
 - [x] Public-main workflows pass; badge activation is included in the protected closure PR.
 - [x] Branch protection is active with the exact three required checks.
-- [ ] Immutable `v1.0.0` tag/release assets are re-downloaded and hash-verified.
-- [ ] DOI metadata and duplicate checks pass before deposit.
+- [x] Immutable `v1.0.0` tag/release assets are re-downloaded and hash-verified.
+- [x] DOI metadata and duplicate checks pass before deposit.
 - [ ] External problem-page notice receives separate approval.

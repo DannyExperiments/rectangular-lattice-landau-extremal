@@ -16,6 +16,12 @@ SIDECAR = ROOT / "release/EVIDENCE_BUNDLE.sha256"
 ASSET_LEDGER = ROOT / "release/RELEASE_ASSET_SHA256SUMS.txt"
 PREFIX = "AMR-036-0038_PUBLIC_EVIDENCE_V1/"
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
+FROZEN_BUNDLE_SHA256 = (
+    "3fef1e09e3699f21666352f3d48a72d83ef840adc49aa7ac4bba580407e2c669"
+)
+FROZEN_ASSET_LEDGER_SHA256 = (
+    "1a8a4b444f2acc6207a9fad07d179ded8b82abd00f45c2024be78d521ec14c4e"
+)
 
 ALLOWLIST = (
     "README.md",
@@ -168,13 +174,21 @@ def main() -> None:
     sidecar = sidecar_text(bundle)
     asset_ledger = asset_ledger_text(bundle)
     if args.check:
-        if not OUTPUT.is_file() or OUTPUT.read_bytes() != bundle:
-            raise SystemExit("EVIDENCE_BUNDLE_OUT_OF_DATE")
-        if not SIDECAR.is_file() or SIDECAR.read_text(encoding="utf-8") != sidecar:
-            raise SystemExit("EVIDENCE_BUNDLE_SIDECAR_OUT_OF_DATE")
-        if not ASSET_LEDGER.is_file() or ASSET_LEDGER.read_text(encoding="utf-8") != asset_ledger:
-            raise SystemExit("RELEASE_ASSET_LEDGER_OUT_OF_DATE")
-        print("DETERMINISTIC_EVIDENCE_BUNDLE: PASS")
+        # Version 1.0.0 is immutable. Current-main DOI metadata intentionally
+        # differs from the CFF and status files inside the released evidence
+        # bundle, so post-release checks pin the published bytes instead of
+        # silently rebuilding the archived object.
+        if not OUTPUT.is_file() or sha256(OUTPUT.read_bytes()) != FROZEN_BUNDLE_SHA256:
+            raise SystemExit("FROZEN_EVIDENCE_BUNDLE_HASH_MISMATCH")
+        frozen_sidecar = f"{FROZEN_BUNDLE_SHA256}  EVIDENCE_BUNDLE.zip\n"
+        if not SIDECAR.is_file() or SIDECAR.read_text(encoding="utf-8") != frozen_sidecar:
+            raise SystemExit("FROZEN_EVIDENCE_BUNDLE_SIDECAR_MISMATCH")
+        if (
+            not ASSET_LEDGER.is_file()
+            or sha256(ASSET_LEDGER.read_bytes()) != FROZEN_ASSET_LEDGER_SHA256
+        ):
+            raise SystemExit("FROZEN_RELEASE_ASSET_LEDGER_HASH_MISMATCH")
+        print("IMMUTABLE_RELEASE_EVIDENCE_BUNDLE: PASS")
         return
     OUTPUT.write_bytes(bundle)
     SIDECAR.write_text(sidecar, encoding="utf-8")

@@ -18,9 +18,10 @@
 | License | `NO_REPOSITORY_WIDE_LICENSE__ALL_RIGHTS_RESERVED` | No reuse license is granted. Third-party publications are not redistributed. |
 | Private evidence | `PERMANENTLY_PRIVATE` | Raw prompts, receipts, source packets, private logs, and superseded artifacts remain outside this tree. |
 | Public-candidate history | `CLEAN_ROOT_PASS` | The sanitized tree is public from a new clean root; the evidence repository remains permanently private. |
-| Public-main CI | `PASS_EXACT_MAIN` | Evidence run `31524836315`, PDF run `31524952952`, and Lean run `31525063843` passed on public `main` commit `e2ce424dca7f9c8c4f405f3d809d866568dc874f`. |
+| Public-main CI | `PASS_EXACT_MAIN` | Evidence run `31527852939`, PDF run `31527852954`, and Lean run `31527853035` passed on release commit `a944eff1c43d9436ccf91388f088c6c7cf2bafa1`. |
 | Protected main | `PASS` | Pull requests, exact required checks, up-to-date branches, conversation resolution, linear history, and administrator non-bypass are enforced; force pushes and deletions are disabled. |
-| Public release | `V1_RELEASE_AUTHORIZED__PUBLICATION_PENDING` | Visibility and public-main CI passed; immutable tag/assets, DOI, and external notice are not yet claimed. |
+| Public release | `V1_RELEASE_PUBLISHED` | Immutable GitHub Version 1.0.0 was published from commit `a944eff1c43d9436ccf91388f088c6c7cf2bafa1` on 2026-08-11; all six public assets were anonymously re-downloaded and hash-verified. |
+| DOI | `DOI_DEPOSITED` | Version DOI `10.5281/zenodo.21893919` and concept DOI `10.5281/zenodo.21893918` resolve; DataCite reports both findable, and all six Zenodo files match the GitHub release bytes. |
 
 ## Exact theorem boundary
 
@@ -36,12 +37,13 @@ provide a certificate-free proof, or solve a second named open problem.
 > value and endpoint limits are earlier results and are attributed accordingly.
 > This bounded search does not establish absolute priority.
 
-## Remaining external gates
+## Release state
 
-1. Merge this public-status and badge closure through protected `main` after all
-   three exact-head workflows pass.
-2. Create and anonymously re-download an immutable `v1.0.0` release with the
-   exact audited assets.
-3. Deposit the exact release to Zenodo only after duplicate and metadata checks.
-4. Add resolving DOI metadata through a separate protected pull request.
-5. Post an external problem-page notice only after separate approval.
+`DOI_DEPOSITED`, `PUBLIC_TIMESTAMPED`, `MANUSCRIPT_PASS`,
+`FORMALIZATION_PARTIAL`, and `PASS_WITH_BOUNDED_SEARCH`.
+
+The immutable
+[`v1.0.0` release](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/releases/tag/v1.0.0)
+and Zenodo deposit are complete. Repository release immutability and protected
+`main` remain enabled. External problem-page notice is the only remaining
+release-adjacent gate and requires separate approval.

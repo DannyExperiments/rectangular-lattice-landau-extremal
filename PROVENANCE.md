@@ -36,3 +36,11 @@ as proof, peer review, or evidence of priority.
 The exact public inventory and per-file hashes are recorded in `MANIFEST.md`
 and `SHA256SUMS.txt`. Any changed mathematical dependency requires renewed
 audit; editorial or metadata changes require exact source/PDF parity checks.
+
+Immutable GitHub Version 1.0.0 was published from protected `main` commit
+`a944eff1c43d9436ccf91388f088c6c7cf2bafa1` on 2026-08-11. Its six public
+assets were anonymously re-downloaded and verified against the frozen release
+ledger. Zenodo record `21893919` preserves those same six bytes at version DOI
+`10.5281/zenodo.21893919`; concept DOI `10.5281/zenodo.21893918` represents all
+versions. This later current-main metadata closure does not alter the theorem,
+manuscript, PDF, immutable tag, or any released asset.

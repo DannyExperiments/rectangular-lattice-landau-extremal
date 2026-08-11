@@ -1,0 +1,6 @@
+import AMR036BoxGeometry
+
+#print axioms AMR036.certificate_box_count
+#print axioms AMR036.certificate_boxes_contiguous_nonempty
+#print axioms AMR036.certificate_global_endpoints
+#print axioms AMR036.certificate_midpoint_radius_exact

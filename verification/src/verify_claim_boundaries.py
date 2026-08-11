@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Fail closed on the public theorem, attribution, and release boundaries."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from urllib.parse import unquote
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def require(path: str, tokens: tuple[str, ...]) -> None:
+    text = (ROOT / path).read_text(encoding="utf-8")
+    missing = [token for token in tokens if token not in text]
+    if missing:
+        raise SystemExit(f"CLAIM_BOUNDARY_FAIL {path}: missing {missing!r}")
+
+
+def forbid_tree(tokens: tuple[str, ...]) -> None:
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or ".git" in path.parts:
+            continue
+        if path.resolve() == Path(__file__).resolve():
+            continue
+        if path.suffix.lower() not in {"", ".cff", ".md", ".py", ".txt", ".yml", ".yaml"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        for token in tokens:
+            if token in text:
+                raise SystemExit(
+                    f"CLAIM_BOUNDARY_FAIL {path.relative_to(ROOT)}: forbidden {token!r}"
+                )
+
+
+def verify_local_links() -> int:
+    count = 0
+    root = ROOT.resolve()
+    pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+    for path in sorted(ROOT.rglob("*.md")):
+        if ".git" in path.parts:
+            continue
+        text = path.read_text(encoding="utf-8")
+        for raw in pattern.findall(text):
+            target = raw.strip()
+            if target.startswith("<") and ">" in target:
+                target = target[1:target.index(">")]
+            else:
+                target = target.split(maxsplit=1)[0]
+            if not target or target.startswith(("#", "https://", "http://", "mailto:")):
+                continue
+            relative = unquote(target.split("#", 1)[0].split("?", 1)[0])
+            resolved = (path.parent / relative).resolve()
+            try:
+                resolved.relative_to(root)
+            except ValueError as exc:
+                raise SystemExit(
+                    f"CLAIM_BOUNDARY_FAIL {path.relative_to(ROOT)}: "
+                    f"link escapes repository: {target}"
+                ) from exc
+            if not resolved.exists():
+                raise SystemExit(
+                    f"CLAIM_BOUNDARY_FAIL {path.relative_to(ROOT)}: "
+                    f"broken local link: {target}"
+                )
+            count += 1
+    return count
+
+
+def main() -> None:
+    require(
+        "README.md",
+        (
+            "fixed cell-diagonal normalization",
+            "with equality if and only if",
+            "square is the unique",
+            "absolute historical priority is not claimed",
+            "formalize the analytic reductions or the headline theorem",
+        ),
+    )
+    require(
+        "STATUS.md",
+        (
+            "DANNYEXPERIMENTS_APPROVED",
+            "NO_REPOSITORY_WIDE_LICENSE__ALL_RIGHTS_RESERVED",
+            "FORMALIZATION_PARTIAL",
+            "PENDING_HUMAN_VISIBILITY_APPROVAL",
+            "does not determine the full Landau constant",
+        ),
+    )
+    require(
+        "LICENSE_STATUS.md",
+        ("No repository-wide reuse license is granted", "All rights are reserved"),
+    )
+    require(
+        "CITATION.cff",
+        ('name: "DannyExperiments"', "version: 1.0.0"),
+    )
+    forbid_tree(
+        (
+            "AUTHORSHIP_UNRESOLVED",
+            "LICENSE_UNRESOLVED",
+            "PUBLIC_REDISTRIBUTION_BLOCKED",
+            "formally verified headline theorem",
+            "definitely new",
+            "first ever proof",
+        )
+    )
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    visible = re.sub(r"<!--.*?-->", "", readme, flags=re.DOTALL)
+    if "badge.svg" in visible:
+        raise SystemExit("CLAIM_BOUNDARY_FAIL active badge before public-main gate")
+    link_count = verify_local_links()
+    print(f"LOCAL_MARKDOWN_LINKS: PASS_{link_count}")
+    print("CLAIM_BOUNDARIES: PASS")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,740 @@
+\documentclass[a4paper,11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Msq}{M_{\square}}
+
+\title{The Rectangular-Lattice Landau Extremal}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We determine the largest centered universal-cover derivative among rectangular lattice complements whose cell diagonal has fixed length.  The maximum is attained only by the square lattice and equals the previously known square value $\Gamma(1/4)^2/(2\sqrt2\,\pi^{3/2})$.  The proof converts the covering problem to a synchronized pair of Robin ground-state inequalities, treats a neighborhood of the square by a Riccati jet, certifies the remaining compact parameter range by outward interval arithmetic, and closes the tails by a conformal-radius estimate.  The finite certificate is load-bearing and is independently replayable under the stated arithmetic contract.  The exact square value and the degeneration limits are prior results; the global inequality and square-only equality are the claims proved here.
+\end{abstract}
+
+\maketitle
+
+\section{Statement and context}
+
+For $a,b>0$, set
+\[
+  \Lambda_{a,b}=a\Z+i b\Z,
+  \qquad c_{a,b}=\frac{a+ib}{2}.
+\]
+There is a unique universal covering map
+\[
+  f_{a,b}:\D\longrightarrow\C\setminus\Lambda_{a,b}
+\]
+with $f_{a,b}(0)=c_{a,b}$ and $f'_{a,b}(0)>0$.  The latter condition fixes the
+remaining rotation of the source disk.  We call $f'_{a,b}(0)$ the centered
+covering derivative of the rectangular lattice complement.
+
+The constraint $a^2+b^2=1$ used below is a \emph{fixed cell-diagonal}
+normalization.  It is not an area normalization: the cell area $ab$ varies
+with the aspect ratio.
+
+The problem was posed by Eremenko in the fixed-diagonal form
+\cite{EremenkoProblem2009}.  Earlier work computed the square value and the
+degeneration limits, and formulated square extremality as a conjecture
+\cite{Sugawa2002,BEFS2005,Eremenko2011}.  Our theorem is the global comparison
+and its equality classification.
+
+\begin{theorem}[Rectangular-lattice extremal]\label{thm:main}
+Let $0<a<1$, put $b=\sqrt{1-a^2}$, and normalize $f_{a,b}$ as above.  Then
+\[
+ f'_{a,b}(0)\leq
+ \Msq:=\frac{\Gamma(1/4)^2}{2\sqrt2\,\pi^{3/2}}
+       =\frac{\sqrt{\pi/2}}{\Gamma(3/4)^2}.
+\]
+Equality holds if and only if
+\[
+  a=b=\frac1{\sqrt2}.
+\]
+\end{theorem}
+
+The displayed evaluation of $\Msq$ is prior mathematics.  Sugawa's square
+torus formula gives the same value after passing between the punctured
+quotient torus and the plane lattice complement and then scaling the unit
+square by $1/\sqrt2$ \cite{Sugawa2002}.  Baernstein, Eremenko, Fryntov, and
+Solynin also obtain the square constant and the rectangular degeneration
+limits in their lattice normalization \cite{BEFS2005}.  Their global
+rectangle inequality is stated as a conjecture, and Eremenko's later analysis
+still records it as unproved \cite{Eremenko2011}.
+
+The global inequality and square-only equality appear new after a documented
+three-lane search through 11 August 2026.  That bounded search does not
+establish absolute historical priority.
+
+\section{Aspect ratio and the square anchor}
+
+Put
+\[
+ t=\frac ba>0,
+ \qquad a=\frac1{\sqrt{1+t^2}},
+ \qquad b=\frac{t}{\sqrt{1+t^2}}.
+\]
+Let
+\[
+ g_t:\D\longrightarrow\C\setminus(\Z+it\Z),
+ \qquad g_t(0)=c_t:=\frac{1+it}{2},
+ \qquad d(t):=g_t'(0)>0.
+\]
+Scaling the target by $a$ gives
+\begin{equation}\label{eq:Fdef}
+  F(t):=f'_{a,b}(0)=\frac{d(t)}{\sqrt{1+t^2}}.
+\end{equation}
+Multiplication by $it$, followed by a lattice translation, identifies the
+reciprocal rectangle with the original one.  The positive-derivative
+normalization therefore gives
+\begin{equation}\label{eq:reciprocity}
+ d(t)=t\,d(1/t),
+ \qquad F(t)=F(1/t).
+\end{equation}
+It will suffice to prove strict square dominance for $t>1$.
+
+We record the exact square anchor in the normalization used later.
+
+\begin{proposition}[Square value]\label{prop:square}
+For the square lattice,
+\[
+ d(1)=\frac{\sqrt\pi}{\Gamma(3/4)^2}
+     =\frac{\Gamma(1/4)^2}{2\pi^{3/2}},
+ \qquad F(1)=\Msq.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\wp$ be the Weierstrass function with periods $1,i$, and set
+\[
+ e_1=\wp(1/2)>0,
+ \qquad \wp((1+i)/2)=0,
+ \qquad \wp(i/2)=-e_1.
+\]
+The order-four automorphism $z\mapsto iz$ gives the quotient coordinate
+\[
+  X(z)=\left(\frac{\wp(z)}{e_1}\right)^2.
+\]
+The quotient orbifold has exponent differences $(1/4,1/2,0)$.  At $X=0$ use
+the hypergeometric basis
+\[
+Y_0={}_2F_1\!\left(\frac18,\frac18;\frac34;X\right),
+\qquad
+Y_1=X^{1/4}{}_2F_1\!\left(\frac38,\frac38;\frac54;X\right).
+\]
+For $r=Y_1/Y_0$, local monodromy acts by $r\mapsto ir$.  Gauss's
+repeated-exponent connection formula at the cusp $X=\infty$ identifies the
+boundary circle of the disk branch and gives its radius
+\[
+ U=\frac{\Gamma(5/4)\Gamma(1/8)\Gamma(5/8)}
+         {\Gamma(3/8)\Gamma(7/8)\Gamma(3/4)}.
+\]
+Thus $w=r/U$ is the inverse developing coordinate whose component contains
+$r=0$ and whose derivative at the center is positive.  This fixes the branch,
+not merely the modulus of a formal hypergeometric ratio.
+
+At $c=(1+i)/2$,
+\[
+ \wp(c+\xi)=-e_1^2\xi^2+O(\xi^6),
+ \qquad X(c+\xi)^{1/4}=\sqrt{e_1}\,\xi+O(\xi^5).
+\]
+Consequently $w'(c)=\sqrt{e_1}/U$ and $d(1)=U/\sqrt{e_1}$.  The lemniscatic
+evaluation
+\[
+ e_1=\frac{\Gamma(1/4)^4}{8\pi}
+\]
+together with the duplication and reflection formulas
+\[
+\Gamma(1/8)\Gamma(5/8)=2^{3/4}\sqrt\pi\,\Gamma(1/4),
+\]
+\[
+\Gamma(3/8)\Gamma(7/8)=2^{1/4}\sqrt\pi\,\Gamma(3/4),
+\qquad
+\Gamma(1/4)\Gamma(3/4)=\pi\sqrt2
+\]
+gives the asserted formulas.  Finally use \eqref{eq:Fdef} at $t=1$.
+\end{proof}
+
+Write
+\begin{equation}\label{eq:K0}
+ K_0:=\Msq^{-1}=\sqrt{\frac2\pi}\,\Gamma(3/4)^2.
+\end{equation}
+
+\section{Robin synchronization}
+
+Let $\wp_t$ denote the Weierstrass function with periods $1,it$, and let
+$w_t$ be the inverse developing map locally normalized at $c_t$.  Its
+Schwarzian has the form
+\begin{equation}\label{eq:schwarzian}
+ \{w_t,z\}=\frac12\wp_t(z)+2B_t,
+ \qquad B_t\in\R.
+\end{equation}
+Indeed, parabolic puncture monodromy fixes the principal part, an elliptic
+simple-pole term is impossible, and rectangular reflection makes the
+remaining constant real.  Hence $w_t$ is a M\"obius transform of a ratio of
+solutions of
+\begin{equation}\label{eq:lame}
+ y''+\left(\frac14\wp_t(z)+B_t\right)y=0.
+\end{equation}
+
+Set
+\[
+ e_t=\wp_t(c_t),
+ \qquad
+ V_t(x)=\frac{e_t-\wp_t(c_t+x)}4,
+ \qquad
+ A=B_t+\frac{e_t}{4},
+\]
+and define the real periodic Schr\"odinger operator
+\[
+ L_t=-\frac{d^2}{dx^2}+V_t(x),
+ \qquad 0\le x\le1.
+\]
+The potential is smooth, real, one-periodic, and invariant under
+$x\mapsto1-x$.
+
+Let the full-period monodromy in the canonical $(y,y')$ basis be
+\[
+ M_t(A)=\begin{pmatrix}\alpha&\beta\\ \gamma&\alpha\end{pmatrix}.
+\]
+On the principal positive Floquet branch, choose the expanding multiplier
+$\rho>1$.  Then $\beta,\gamma>0$, and the positive impedance is
+\begin{equation}\label{eq:jdef}
+  j_t(A)=\sqrt{\frac\gamma\beta}.
+\end{equation}
+If $y(0)=1$, $y'(0)=j_t(A)$, and $y(1)=\rho y(0)$, differentiation of the
+equation and the Lagrange identity give
+\begin{equation}\label{eq:jderivative}
+ (\rho^2-1)j_t'(A)=-\int_0^1y(x)^2\,dx<0.
+\end{equation}
+Thus the selected impedance branch is strictly decreasing.
+
+The half-turn about $c_t$ makes the normalized developing map odd.  If
+\[
+ \kappa_t=w_t'(c_t)=\frac1{d(t)},
+\]
+then conjugating projective monodromy by this local scale and imposing disk
+preservation yields, at the uniformizing accessory $A_*$,
+\begin{equation}\label{eq:kappaj}
+  \kappa_t^2=\frac\gamma\beta=j_t(A_*)^2.
+\end{equation}
+The scaling identity
+\begin{equation}\label{eq:wpscale}
+ \wp_t(itz)=-t^{-2}\wp_{1/t}(z),
+ \qquad itc_{1/t}=c_t-1,
+\end{equation}
+transforms the vertical equation into
+\begin{equation}\label{eq:vertical}
+ L_{1/t}Y=-t^2A\,Y.
+\end{equation}
+The slope in the rescaled coordinate is $t\kappa_t$.  Therefore $A_*$ is the
+unique principal intersection
+\begin{equation}\label{eq:intersection}
+ j_t(A_*)=\frac1t j_{1/t}(-t^2A_*)=\kappa_t;
+\end{equation}
+the first side decreases and the second increases as $A$ increases.
+
+For $k\in\R$, the same-coordinate Robin conditions are
+\[
+ y'(0)=ky(0),\qquad y'(1)=ky(1).
+\]
+The associated quadratic form is
+\begin{equation}\label{eq:quadratic-form}
+ Q_{V,k}[y]=\int_0^1\bigl(|y'|^2+V|y|^2\bigr)\,dx
+  +k|y(0)|^2-k|y(1)|^2.
+\end{equation}
+The opposite endpoint signs are forced by using the same coordinate
+derivative, rather than outward normal derivatives, at both endpoints.
+
+Set
+\begin{equation}\label{eq:kdef}
+ k(t)=\frac{K_0}{\sqrt{1+t^2}}.
+\end{equation}
+Let $E_h(t)$ be the lowest eigenvalue of $L_t$ with slope $k(t)$ at both
+endpoints, and let $E_v(t)$ be the lowest eigenvalue of $L_{1/t}$ with slope
+$tk(t)$ at both endpoints.
+
+\begin{proposition}[Robin synchronization]\label{prop:sync}
+For every $t>0$,
+\begin{equation}\label{eq:sync}
+ F(t)\le\Msq
+ \quad\Longleftrightarrow\quad
+ G(t):=E_h(t)+t^{-2}E_v(t)\ge0.
+\end{equation}
+Strict inequality and equality are simultaneous on the two sides.
+\end{proposition}
+
+\begin{proof}
+Because $j_t$ is strictly decreasing, the horizontal level $k(t)$ is crossed
+at $A=E_h(t)$.  By \eqref{eq:vertical}, the reciprocal vertical level is
+crossed at $A=-t^{-2}E_v(t)$ and has the opposite ordering.  Equations
+\eqref{eq:kappaj}--\eqref{eq:intersection} place the actual accessory between
+these crossings exactly when $\kappa_t\ge k(t)$.  Since
+$\kappa_t=1/d(t)$ and \eqref{eq:Fdef}, \eqref{eq:K0}, and \eqref{eq:kdef}
+give
+\[
+ \kappa_t\ge k(t)\quad\Longleftrightarrow\quad F(t)\le\Msq,
+\]
+the equivalence follows.  The level solutions are positive, hence are the
+simple lowest Robin eigenfunctions; no later oscillatory root can enter the
+comparison.  Strictness follows from the strict ordering in
+\eqref{eq:jderivative}.
+\end{proof}
+
+\section{Picone certificates}
+
+The following elementary identity is the analytic interface to both finite
+certificates.
+
+\begin{lemma}[Robin--Picone bound]\label{lem:picone}
+Let $V$ be real and continuous, and let $p\in C^1[0,1]$ satisfy
+$p(0)=p(1)=k$.  The lowest eigenvalue $E_0$ of
+$-d^2/dx^2+V$ with same-coordinate Robin slope $k$ satisfies
+\[
+ E_0\ge\inf_{0\le x\le1}\bigl(V-p'-p^2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+ \phi(x)=\exp\!\left(\int_0^x p(u)\,du\right)>0.
+\]
+Then $\phi$ satisfies both Robin conditions and, for every form-domain $y$,
+\[
+Q_{V,k}[y]-\int_0^1(V-p'-p^2)y^2\,dx
+=\int_0^1\phi^2\left|\left(\frac y\phi\right)'\right|^2dx.
+\]
+The endpoint contributions cancel with the two signs in
+\eqref{eq:quadratic-form}.  The variational characterization of $E_0$ gives
+the result.
+\end{proof}
+
+The potential admits the exact absolutely convergent expansion
+\begin{equation}\label{eq:fourierV}
+ V_\tau(x)=\pi^2\sum_{n=1}^{\infty}
+ (-1)^{n+1}\frac{n}{\sinh(\pi n\tau)}
+ \bigl(1-\cos(2\pi nx)\bigr).
+\end{equation}
+On every region $\tau\ge\tau_0>0$, the series and every derivative used below
+converge uniformly: their terms are bounded by a polynomial in $n$ times
+$e^{-\pi n\tau_0}$.  This justifies the termwise operations and supplies
+explicit omitted-mode bounds.
+
+\begin{proposition}[Finite Fourier--Picone interface]\label{prop:certificate-interface}
+Let $I\subset(0,\infty)$ be compact.  Put
+\[
+ k_h(t)=\frac{K_0}{\sqrt{1+t^2}},
+ \qquad k_v(t)=t k_h(t).
+\]
+Suppose that real functions $A(t)$ and $C^1$ functions $p_h(x,t),p_v(x,t)$
+satisfy
+\[
+ p_h(0,t)=p_h(1,t)=k_h(t),
+ \qquad p_v(0,t)=p_v(1,t)=k_v(t)
+\]
+and, throughout $[0,1]\times I$,
+\[
+V_t-p_{h,x}-p_h^2-A(t)>0,
+\qquad
+V_{1/t}-p_{v,x}-p_v^2+t^2A(t)>0.
+\]
+Then $F(t)<\Msq$ throughout $I$.
+\end{proposition}
+
+\begin{proof}
+Lemma \ref{lem:picone} gives $E_h(t)>A(t)$ and
+$E_v(t)>-t^2A(t)$.  Hence $G(t)>0$, and Proposition \ref{prop:sync} applies.
+\end{proof}
+
+This proposition is a sound semidecision rule for a supplied witness.  It is
+not an algorithm for discovering witnesses, and it does not decide arbitrary
+parameter inequalities.
+
+\section{A certified neighborhood of the square}
+
+Write $t=e^s$, let $E(s)$ be the lowest eigenvalue for $L_{e^s}$ with slope
+\[
+ k(s)=\frac{K_0}{\sqrt{1+e^{2s}}},
+\]
+and note that $k(-s)=e^sk(s)$.  Reciprocity gives
+\begin{equation}\label{eq:Glocal}
+ G(e^s)=E(s)+e^{-2s}E(-s).
+\end{equation}
+At $s=0$, square rotation gives $E(0)=0$.  The potential, boundary slope, and
+simple ground state depend analytically on $s$.
+
+For a positive ground state $\phi_s$, put $p(s,x)=\phi_s'(x)/\phi_s(x)$ and
+write $p_j=\partial_s^jp(0,\cdot)$ and $E_j=E^{(j)}(0)$.  Differentiating the
+Riccati equation gives
+\begin{align}
+p_0'+p_0^2&=V_0,\label{eq:jet0}\\
+p_1'+2p_0p_1&=V_1-E_1,\label{eq:jet1}\\
+p_2'+2p_0p_2+2p_1^2&=V_2-E_2.\label{eq:jet2}
+\end{align}
+Each $p_j$ has the endpoint values $k^{(j)}(0)$.
+
+The frozen local proof object is the supplementary file
+\texttt{local\_certificate.json}; its exact checksum is recorded in the
+repository evidence ledger and Stage-4 provenance record.
+It contains degree-$14$ trigonometric approximants $q_0,q_1,q_2$ satisfying
+those endpoint conditions.  The accepted checker source
+\texttt{verify.py}, frozen by the same evidence ledger,
+directly evaluates the following residual radii:
+\begin{align*}
+r_0&:=\|q_0'+q_0^2-V_0\|_\infty
+ <2.33587774410\cdot10^{-14},\\
+r_1&:=\|q_1'+2q_0q_1-V_1+\bar E_1\|_\infty
+ <6.42791394115\cdot10^{-14},\\
+r_2&:=\|q_2'+2q_0q_2+2q_1^2-V_2+\bar E_2\|_\infty
+ <5.50374647695\cdot10^{-14},
+\end{align*}
+where
+\[
+ \bar E_1=-1.2582474646211002,
+ \qquad \bar E_2=2.711858004123274.
+\]
+
+For completeness, the bridge from these residuals to the exact jets is not a
+floating-point inference.  If $m=\inf q_0$, choose $\eta_0>0$ with
+\begin{equation}\label{eq:eta0tube}
+ (2m-\eta_0)\eta_0\ge r_0.
+\end{equation}
+The error Riccati equation leaves $[-\eta_0,\eta_0]$ invariant and hence gives
+$\|p_0-q_0\|_\infty\le\eta_0$.  Define
+\begin{equation}\label{eq:d1eta1}
+ d_1=r_1+2\eta_0\|q_1\|_\infty,
+ \qquad
+ \eta_1=\frac{d_1}{m-\eta_0}.
+\end{equation}
+The endpoint condition at $x=1$ in the stable equation \eqref{eq:jet1}
+then gives
+\begin{equation}\label{eq:firstjettrap}
+ |E_1-\bar E_1|\le d_1,
+ \qquad
+ \|p_1-q_1\|_\infty\le\eta_1.
+\end{equation}
+Next set
+\begin{equation}\label{eq:d2eta2}
+ d_2=r_2+2\eta_0\|q_2\|_\infty
+      +2\eta_1\bigl(2\|q_1\|_\infty+\eta_1\bigr),
+ \qquad
+ \eta_2=\frac{d_2}{m-\eta_0}.
+\end{equation}
+The endpoint condition in \eqref{eq:jet2} gives
+\begin{equation}\label{eq:secondjettrap}
+ |E_2-\bar E_2|\le d_2,
+ \qquad
+ \|p_2-q_2\|_\infty\le\eta_2.
+\end{equation}
+The frozen directed intervals satisfy the required positivity denominators
+and, on substituting these explicit bounds, give
+\begin{equation}\label{eq:Ejetmargin}
+ E_2+2E_1>0.1953630748800121967.
+\end{equation}
+
+To extend the jet to a neighborhood, set
+\[
+P_s=p_0+sp_1+\frac{s^2}{2}p_2+d(s),
+\qquad
+d(s)=k(s)-k(0)-sk'(0)-\frac{s^2}{2}k''(0).
+\]
+Then $P_s$ satisfies both exact Robin boundary conditions.  Equations
+\eqref{eq:jet0}--\eqref{eq:jet2} yield
+\[
+ V_s-P_s'-P_s^2=sE_1+\frac{s^2}{2}E_2+R_s,
+\]
+where the remainder is bounded using
+\[
+ \|\partial_s^3V_s\|_\infty<37.434760277052,
+ \qquad |k'''(s)|<5
+ \qquad (|s|\le10^{-3}).
+\]
+Applying Lemma \ref{lem:picone} at $s$ and $-s$ gives the directed conclusion
+\begin{equation}\label{eq:localmargin}
+ G(e^s)\ge0.1744103018464958451\,s^2>0
+ \qquad(0<|s|\le10^{-3}).
+\end{equation}
+Since $e^{0.001}>1.001$, this neighborhood overlaps the compact certificate
+of the next section.
+
+\section{The compact certificate}
+
+For a parameter box $I=[t_-,t_+]$, the supplied witness consists of an affine
+scalar $A(t)$ and two degree-$24$ trigonometric polynomials
+\begin{equation}\label{eq:witness}
+p_\bullet(x,t)=k_\bullet(t)+
+\sum_{n=1}^{24}\left[
+a_{\bullet,n}(t)(\cos(2\pi nx)-1)
++b_{\bullet,n}(t)\sin(2\pi nx)
+\right],
+\end{equation}
+whose coefficient functions are affine decimal functions of $t$.  Formula
+\eqref{eq:witness} enforces both Robin conditions identically.  The residuals
+are
+\begin{align}
+R_h&=V_t-p_h'-p_h^2-A(t),\label{eq:Rh}\\
+R_v&=V_{1/t}-p_v'-p_v^2+t^2A(t).\label{eq:Rv}
+\end{align}
+
+The checker constructs the finite Fourier coefficients of
+\eqref{eq:Rh}--\eqref{eq:Rv}.  It encloses each coefficient at the box center
+by outward interval arithmetic and encloses its whole-box variation by an
+interval derivative multiplied by the exact decimal radius.  If
+$q=e^{-\pi\tau_{\min}}$, the omitted tail after mode $N$ is bounded by
+\begin{equation}\label{eq:tail}
+T_N(\tau_{\min})=
+\frac{4\pi^2}{1-q^2}
+\frac{q^{N+1}((N+1)-Nq)}{(1-q)^2}.
+\end{equation}
+For a real residual with positive-frequency coefficients $r_n$ this gives
+\begin{equation}\label{eq:fourierlower}
+ R(x,t)\ge
+ \inf\Re r_0-2\sum_{n\ge1}\sup|r_n|-T_N.
+\end{equation}
+
+The frozen ledger contains $184$ exactly contiguous boxes covering
+$[1.001,2.36]$.  The horizontal calculation retains $100$ potential modes and
+the reciprocal-vertical calculation $140$.  At $50$ decimal digits of outward
+interval precision, the minimum lower margins are
+\begin{equation}\label{eq:compactmargins}
+ \min R_h>8.3307798432009917582\cdot10^{-8},
+ \qquad
+ \min R_v>7.9015743331678158297\cdot10^{-8}.
+\end{equation}
+Both minima occur in the first parameter box.  Equations
+\eqref{eq:Rh}--\eqref{eq:compactmargins} and Proposition
+\ref{prop:certificate-interface} prove
+\begin{equation}\label{eq:compactconclusion}
+ F(t)<\Msq\qquad(1.001\le t\le2.36).
+\end{equation}
+
+This is a uniform interval theorem, not a collection of point samples.  The
+replay constructs every midpoint and radius in a $100$-digit decimal context,
+checks exact rational containment of each source interval, and fails closed on
+inexact midpoint construction.  The transcendental operations in
+\eqref{eq:tail}--\eqref{eq:fourierlower} use outward interval arithmetic.  The
+accepted replay environment is Python $3.13.5$, \texttt{mpmath} $1.3.0$, and
+\texttt{mpmath.iv} precision $50$.  The finite certificate is load-bearing;
+it is not merely numerical evidence.  It is not a formal proof-assistant
+verification.
+
+\section{The analytic outer range}
+
+Translate the rectangle center to zero.  Let $U_h,U_v\subset\D$ be the source
+components mapping bijectively onto the puncture-free strips
+\[
+ |\Im z|<t/2,
+ \qquad |\Re z|<1/2,
+\]
+and let $r_h,r_v$ be their conformal radii at zero, measured in the disk
+coordinate.  Each component is a proper subdomain of $\D$: the complete
+lattice-complement cover contains points mapping outside either strict strip.
+Strict conformal-radius monotonicity therefore gives
+\begin{equation}\label{eq:properradii}
+ r_h<1,\qquad r_v<1.
+\end{equation}
+Conformal invariance and the strip radii give
+\begin{equation}\label{eq:stripradii}
+ d(t)r_h=\frac{2t}{\pi},
+ \qquad d(t)r_v=\frac2\pi.
+\end{equation}
+Thus
+\begin{equation}\label{eq:F-radii}
+ r_h=tr_v,
+ \qquad
+ F(t)=\frac{2}{\pi\sqrt{r_h^2+r_v^2}}.
+\end{equation}
+
+The preimage of the central rectangle is a centered ideal quadrilateral.  We
+write its vertices as
+\[
+e^{i\theta},\quad e^{i(\pi-\theta)},\quad
+e^{i(\pi+\theta)},\quad e^{-i\theta},
+\qquad 0<\theta<\frac\pi2,
+\]
+and put $u=2\theta/\pi$.  Conjugating the horizontal deck transformation to a
+dilation in the upper half-plane identifies a sector of opening $2\theta$
+properly contained in the horizontal strip lift.  The reciprocal vertical
+construction gives the complementary sector.  Strict conformal-radius
+monotonicity yields
+\begin{equation}\label{eq:sector}
+ r_h>u,
+ \qquad r_v>1-u.
+\end{equation}
+For an explicit check of the sector normalization, if the horizontal
+translation length is $2x$, the relevant boundary arc has center $\cosh x$
+and radius $\sinh x$; its tangent angle obeys
+$\sin\phi=\tanh x=\cos\theta$.  A sector of opening $\alpha$ based at $i$ has
+half-plane conformal radius $2\alpha/\pi$, and the disk-to-half-plane map has
+derivative $2$ at zero, giving \eqref{eq:sector}.
+
+Since $r_h=tr_v$, we have
+\[
+ r_v>\max\{1-u,u/t\}\ge\frac1{1+t}.
+\]
+Together with \eqref{eq:F-radii}, this proves
+\begin{equation}\label{eq:outerbound}
+ F(t)<\frac{2(1+t)}{\pi\sqrt{1+t^2}}.
+\end{equation}
+Let
+\[
+ K=\frac{\Gamma(1/4)^4}{32\pi},
+ \qquad c=K-1.
+\]
+The right side of \eqref{eq:outerbound} is at most $\Msq$ outside the two
+reciprocal roots of $c(t^2+1)-2t=0$.  The upper root is
+\begin{equation}\label{eq:tplus}
+t_+=\frac{1+\sqrt{1-c^2}}{c}
+=2.35841533567795146045\ldots<2.36.
+\end{equation}
+Thus the analytic outer theorem overlaps the compact certificate.
+
+Moreover, the strict inequalities in \eqref{eq:properradii} and
+\eqref{eq:stripradii} imply
+\[
+ F(t)>\frac{2t}{\pi\sqrt{1+t^2}},
+ \qquad
+ F(t)>\frac{2}{\pi\sqrt{1+t^2}}.
+\]
+Combining this with \eqref{eq:outerbound} gives
+\begin{equation}\label{eq:endpoint}
+ \lim_{t\to\infty}F(t)=\frac2\pi,
+ \qquad
+ \lim_{t\to0^+}F(t)=\frac2\pi
+\end{equation}
+by reciprocity.  These endpoint limits agree with the prior rectangular
+lattice results of Baernstein--Eremenko--Fryntov--Solynin
+\cite{BEFS2005}; they are included to close the proof, not claimed as new.
+
+\section{Proof of the main theorem}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+At $t=1$, Proposition \ref{prop:square} gives $F(1)=\Msq$.  If
+$1<t\le e^{10^{-3}}$, \eqref{eq:localmargin} and Proposition
+\ref{prop:sync} give $F(t)<\Msq$.  Since $e^{0.001}>1.001$, this range overlaps
+the compact interval in \eqref{eq:compactconclusion}.  The compact interval
+in turn overlaps the analytic outer range because $t_+<2.36$ in
+\eqref{eq:tplus}.  Hence $F(t)<\Msq$ for every $t>1$.
+
+Equation \eqref{eq:reciprocity} gives the same strict inequality for
+$0<t<1$.  Therefore equality occurs exactly at $t=1$, which under the
+fixed-diagonal normalization is $a=b=1/\sqrt2$.
+\end{proof}
+
+\section{Consequences within the audited scope}
+
+For arbitrary $a,b>0$, let $R(a,b)=f'_{a,b}(0)$ for the centered normalized
+cover.  Scaling the target shows
+\[
+ R(sa,sb)=sR(a,b)\qquad(s>0).
+\]
+
+\begin{corollary}[Homogeneous form]\label{cor:homogeneous}
+For all $a,b>0$,
+\[
+ R(a,b)\le\Msq\sqrt{a^2+b^2},
+\]
+with equality if and only if $a=b$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem \ref{thm:main} after scaling by
+$(a^2+b^2)^{-1/2}$, and scale the derivative back.
+\end{proof}
+
+The same formulation is covariant under translations, rotations, and
+positive scalings of the target, with derivative magnitude used after a
+rotation.  Equality is the square similarity class.  This covariance does not
+include shears or oblique lattices.
+
+The strip argument also gives the scale-homogeneous envelope
+\begin{equation}\label{eq:homogeneous-envelope}
+ \frac2\pi\max\{a,b\}<R(a,b)<\frac2\pi(a+b).
+\end{equation}
+Consequently, at fixed diagonal length $s=\sqrt{a^2+b^2}$, either rectangular
+degeneration has the prior-attributed limit $2s/\pi$.  At fixed perimeter
+$P$ one obtains
+\[
+ \sup_{a+b=P}R(a,b)=\frac{2P}{\pi};
+\]
+the supremum is unattained.  Indeed, if $\min\{a_n,b_n\}\to0$, then
+\eqref{eq:homogeneous-envelope} squeezes
+$R(a_n,b_n)\to2P/\pi$.  Conversely, if a maximizing sequence had a
+subsequence with $\min\{a_n,b_n\}\ge\varepsilon>0$, that subsequence would
+lie in the compact segment
+\[
+ \{(a,b):a+b=P,\ a,b\ge\varepsilon\}.
+\]
+Continuity of $R$ and the strict upper inequality in
+\eqref{eq:homogeneous-envelope} would give a uniform maximum strictly below
+$2P/\pi$ on that segment, a contradiction.  Thus a sequence is maximizing if
+and only if $\min\{a,b\}\to0$.
+
+With the curvature $-4$ convention
+\[
+ \lambda_\Omega(f(z))|f'(z)|=\frac1{1-|z|^2},
+\]
+Corollary \ref{cor:homogeneous} is equivalently
+\[
+\sqrt{a^2+b^2}\,
+\lambda_{\C\setminus(a\Z+ib\Z)}\!\left(\frac{a+ib}{2}\right)
+\ge\frac1{\Msq},
+\]
+with equality only for the square.  Under the curvature $-1$ convention the
+density is twice this one.  This is a centered rectangular result; it does not
+optimize over base points or oblique lattices.
+
+Finally, continuity, the strict equality classification, reciprocity, and
+the endpoint limit imply qualitative stability: for every $\eta>0$ there is
+$\delta(\eta)>0$ such that
+\[
+ |\log t|\ge\eta\quad\Longrightarrow\quad
+ F(t)\le\Msq-\delta(\eta).
+\]
+No explicit modulus is asserted.
+
+\section{Scope, provenance, and the independent companion}
+
+The proof above is the Candidate-A Robin--Picone/Fourier architecture frozen
+after mathematical adjudication and an independent replay of its repaired
+finite certificate.  The exact canonical proof-report, repaired-archive,
+and independent replay-evidence identifiers are recorded in the repository
+claims/evidence matrix and Stage-4 provenance record.  Those identifiers bind
+the evidence; they do not replace the mathematical argument.
+
+A second, independently audited Candidate-B proof obtains the same headline
+theorem through an accessory-root, prime-end, holonomy, and interval-ODE
+architecture.  It is retained as an alternate verification companion only.
+No Candidate-B lemma or computation is used anywhere in the proof above, and
+the Candidate-A argument is not used to patch that alternate proof.
+
+The theorem does not determine the full Landau constant, optimize arbitrary
+Bravais lattices, establish global aspect-ratio monotonicity, prove that
+$2/\pi$ is a strict interior minimum, or produce a certificate-free proof.
+It has not been formally verified or externally peer reviewed.  Analogies
+with determinant, heat-kernel, Gaussian-sum, Gabor, general Lam\'e, Heun, or
+Hill problems are not consequences of this theorem.  The result is instead a
+partial advance within the broader Landau--Rademacher lattice program: it
+settles the centered rectangular slice and no wider class.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

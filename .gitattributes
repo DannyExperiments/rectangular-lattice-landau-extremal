@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.pdf binary
+*.zip binary
+
+# Preserve exact frozen public-safe reports whose Markdown hard breaks are intentional.
+audits/public_safe_reports/INDEPENDENT_IMPLICATIONS_AUDIT_2026-08-11.md whitespace=-trailing-space,-blank-at-eof
+audits/public_safe_reports/LANE2_IDENTICAL_STRONGER_THEOREM_COLLISION.md whitespace=-trailing-space,-blank-at-eof
+canonical/CANONICAL_DEPENDENCY_MAP.md whitespace=-trailing-space,-blank-at-eof
+canonical/CANONICAL_THEOREM_AND_SCOPE.md whitespace=-trailing-space,-blank-at-eof
+paper/SOURCE_TO_MANUSCRIPT_COMPARISON.md whitespace=-trailing-space,-blank-at-eof

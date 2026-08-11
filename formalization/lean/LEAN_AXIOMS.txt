@@ -1,0 +1,4 @@
+'AMR036.certificate_box_count' does not depend on any axioms
+'AMR036.certificate_boxes_contiguous_nonempty' does not depend on any axioms
+'AMR036.certificate_global_endpoints' does not depend on any axioms
+'AMR036.certificate_midpoint_radius_exact' does not depend on any axioms

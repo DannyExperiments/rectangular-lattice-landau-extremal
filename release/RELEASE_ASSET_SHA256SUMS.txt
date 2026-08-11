@@ -1,0 +1,5 @@
+721fea91693392d8f3fa4c079908024e903a60659a325398babf8c1ea4e344f1  CITATION.cff
+47ab0bcf674f8f2a8620622b646f2fc69c30d6027638f22dd1dc85428be01d52  rectangular-lattice-landau-extremal-public-evidence-v1.0.0.zip
+d4934a0e21faddf4e53ca6cc9d1db63f7a5d968796410960322ce37076e5c8d0  rectangular-lattice-landau-extremal-v1.0.0.pdf
+467928c40958efa9ba3cbcb78b3c76c22554987c85480d5cac5dc472a2171109  rectangular-lattice-landau-extremal-v1.0.0.tex
+81f0b05b1f1b2e24257a9ea77913efb8e0e0cd2981902ae5eb5876a4974dc87a  references.bib

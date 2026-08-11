@@ -1,0 +1,6 @@
+name = "amr036-box-geometry"
+version = "0.1.0"
+defaultTargets = ["AMR036BoxGeometry"]
+
+[[lean_lib]]
+name = "AMR036BoxGeometry"

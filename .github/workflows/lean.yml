@@ -1,0 +1,49 @@
+name: Check finite box geometry in Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Check finite box geometry in Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Regenerate exact endpoint ledger
+        run: |
+          python3 formalization/lean/generate_box_geometry.py
+          git diff --exit-code -- formalization/lean/AMR036BoxGeometry.lean
+      - name: Install Lean and build finite geometry
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: formalization/lean
+          build: true
+          leanchecker: false
+      - name: Kernel-check compiled geometry module
+        working-directory: formalization/lean
+        run: |
+          set -euo pipefail
+          test -s .lake/build/lib/lean/AMR036BoxGeometry.olean
+          lake env leanchecker AMR036BoxGeometry
+          echo 'LEAN_KERNEL_CHECK: PASS'
+      - name: Enforce exact no-axiom report
+        working-directory: formalization/lean
+        run: |
+          set -euo pipefail
+          lake env lean Axioms.lean > LEAN_AXIOMS.actual.txt
+          diff -u LEAN_AXIOMS.txt LEAN_AXIOMS.actual.txt
+      - name: Reject proof escapes and unsafe declarations
+        run: |
+          if rg -n --glob '*.lean' '\b(sorry|admit|axiom|unsafe)\b' formalization/lean; then
+            echo 'Forbidden Lean proof escape or unsafe declaration found.' >&2
+            exit 1
+          fi

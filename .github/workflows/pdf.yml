@@ -1,0 +1,47 @@
+name: Build manuscript PDF
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-manuscript-pdf:
+    name: Build manuscript PDF
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact repository contents
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build the exact manuscript and BibTeX bibliography
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b
+        with:
+          root_file: manuscript.tex
+          working_directory: paper
+          compiler: latexmk
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+      - name: Reject unresolved references, TeX errors, and box diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s paper/manuscript.pdf
+          test -s paper/manuscript.log
+          diagnostic_pattern='(^! |Emergency stop|Fatal error occurred|LaTeX Warning: (Citation|Reference) .* undefined|There were undefined (references|citations)|multiply defined|Overfull \\[hv]box|Underfull \\[hv]box)'
+          if grep -Ein "${diagnostic_pattern}" paper/manuscript.log; then
+            echo "Forbidden TeX/BibTeX diagnostic found in paper/manuscript.log" >&2
+            exit 1
+          fi
+      - name: Upload PDF and build log
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rectangular-lattice-landau-manuscript
+          path: |
+            paper/manuscript.pdf
+            paper/manuscript.log
+          if-no-files-found: error
+          retention-days: 7

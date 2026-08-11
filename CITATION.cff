@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this research repository, cite it using the metadata below."
+title: "The rectangular-lattice Landau extremal"
+type: software
+version: 1.0.0
+repository-code: "https://github.com/DannyExperiments/rectangular-lattice-landau-extremal"
+authors:
+  - name: "DannyExperiments"
+preferred-citation:
+  type: article
+  title: "The rectangular-lattice Landau extremal"
+  authors:
+    - name: "DannyExperiments"
+  year: 2026
+  url: "https://github.com/DannyExperiments/rectangular-lattice-landau-extremal"
+keywords:
+  - Landau constant
+  - rectangular lattices
+  - universal covering maps
+  - hyperbolic metric
+  - interval arithmetic

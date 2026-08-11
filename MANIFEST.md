@@ -1,0 +1,83 @@
+# Public release manifest
+
+Generated from the clean-history sanitized public candidate. Raw/private evidence is excluded.
+
+- `.gitattributes`
+- `.github/workflows/lean.yml`
+- `.github/workflows/pdf.yml`
+- `.github/workflows/verify.yml`
+- `.gitignore`
+- `AI_DISCLOSURE.md`
+- `CITATION.cff`
+- `CLAIMS_EVIDENCE_MATRIX.md`
+- `CONTRIBUTING.md`
+- `LICENSE_STATUS.md`
+- `MANIFEST.md`
+- `PROBLEM_AND_PROOF.md`
+- `PROVENANCE.md`
+- `README.md`
+- `REPRODUCIBILITY.md`
+- `SECURITY.md`
+- `SHA256SUMS.txt`
+- `STATUS.md`
+- `audits/README.md`
+- `audits/public_safe_reports/HOSTILE_STAGE4_FINAL_REAUDIT_2026-08-11.md`
+- `audits/public_safe_reports/INDEPENDENT_IMPLICATIONS_AUDIT_2026-08-11.md`
+- `audits/public_safe_reports/LANE1_OFFICIAL_SOURCE_STATUS_CHRONOLOGY.md`
+- `audits/public_safe_reports/LANE1_SIDECAR_CORRECTION_RECEIPT.md`
+- `audits/public_safe_reports/LANE2_IDENTICAL_STRONGER_THEOREM_COLLISION.md`
+- `audits/public_safe_reports/LANE2_SIDECAR_CORRECTION_RECEIPT.md`
+- `audits/public_safe_reports/LANE3_ARCHITECTURE_COMPONENT_PRIORITY_AUDIT.md`
+- `audits/public_safe_reports/LANE3_SIDECAR_CORRECTION_RECEIPT.md`
+- `audits/public_safe_reports/Q10_PRIORITY_SYNTHESIS_2026-08-11.md`
+- `canonical/CANONICAL_DEPENDENCY_MAP.md`
+- `canonical/CANONICAL_THEOREM_AND_SCOPE.md`
+- `canonical/STAGE3_MANIFEST.md`
+- `formalization/README.md`
+- `formalization/aristotle/README.md`
+- `formalization/aristotle/REQUEST.md`
+- `formalization/lean/AMR036BoxGeometry.lean`
+- `formalization/lean/Axioms.lean`
+- `formalization/lean/LEAN_AXIOMS.txt`
+- `formalization/lean/README.md`
+- `formalization/lean/generate_box_geometry.py`
+- `formalization/lean/lake-manifest.json`
+- `formalization/lean/lakefile.toml`
+- `formalization/lean/lean-toolchain`
+- `paper/BUILD.md`
+- `paper/CLAIM_SCOPE_AND_LIMITATIONS.md`
+- `paper/MANUSCRIPT_DEPENDENCY_MAP.md`
+- `paper/PDF_PREFLIGHT.md`
+- `paper/README.md`
+- `paper/SOURCE_TO_MANUSCRIPT_COMPARISON.md`
+- `paper/STAGE4_PROVENANCE.md`
+- `paper/manuscript.pdf`
+- `paper/manuscript.tex`
+- `paper/references.bib`
+- `release/EVIDENCE_BUNDLE.sha256`
+- `release/EVIDENCE_BUNDLE.zip`
+- `release/HUMAN_RELEASE_CHECKLIST.md`
+- `release/README.md`
+- `release/RELEASE_ASSET_SHA256SUMS.txt`
+- `release/RELEASE_NOTES_v1.0.0.md`
+- `scripts/build_evidence_bundle.py`
+- `scripts/scan_public_tree.sh`
+- `scripts/update_integrity.py`
+- `scripts/verify_public_repo.sh`
+- `verification/README.md`
+- `verification/data/boxes_certificate.json`
+- `verification/data/local_certificate.json`
+- `verification/logs/EXPECTED_OUTPUT.txt`
+- `verification/logs/README.md`
+- `verification/logs/REPLAY_ACTUAL.txt`
+- `verification/logs/REPLAY_EXIT_CODE.txt`
+- `verification/logs/REPLAY_STDERR.txt`
+- `verification/logs/REPLAY_STDOUT.txt`
+- `verification/src/verify_candidate_a.py`
+- `verification/src/verify_claim_boundaries.py`
+- `verification/src/verify_public_evidence.py`
+- `verification/src/verify_release_archive.py`
+- `verification/src/verify_workflows.py`
+
+`SHA256SUMS.txt` hashes every regular file except itself. The deterministic
+evidence archive has its own internal manifest and checksum ledger.

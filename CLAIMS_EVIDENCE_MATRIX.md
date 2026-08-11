@@ -77,9 +77,9 @@ novelty classification.
 
 | Claim ID | Exact claim | Evidence | Limitation | Public badge state |
 |---|---|---|---|---|
-| `COMP-A` | A's repaired local and 184-box certificate independently replays with strict margins. | `verification/src/verify_candidate_a.py`, `verification/data/`, `verification/logs/`, `A-ARCHIVE`, `A-REPLAY` | Load-bearing; pinned Python/mpmath/Decimal environment; public CI validates the frozen transcript rather than executing a fresh interval replay. | No badge until the sanitized workflow passes on public `main`. |
+| `COMP-A` | A's repaired local and 184-box certificate independently replays with strict margins. | `verification/src/verify_candidate_a.py`, `verification/data/`, `verification/logs/`, `A-ARCHIVE`, `A-REPLAY` | Load-bearing; pinned Python/mpmath/Decimal environment; public CI validates the frozen transcript rather than executing a fresh interval replay. | Scoped evidence badge active after an exact public-`main` pass. |
 | `COMP-B` | B's endpoint, 663-row, and square-row certificate independently replays with strict margins. | `B-ARCHIVE`, `B-REPLAY` | Load-bearing; recorded Debian/GCC/binary64 TCB; does not prove analytic uniformization. | No badge until a sanitized default-branch workflow passes. |
-| `FORM` | A partial Lean 4 artifact kernel-checks the exact finite 184-box endpoint geometry. | `formalization/lean/AMR036BoxGeometry.lean`, exact axiom report, deterministic generator | The analytic architecture and headline theorem are not formalized; Aristotle has not been submitted. | No headline-formalization badge. |
+| `FORM` | A partial Lean 4 artifact kernel-checks the exact finite 184-box endpoint geometry. | `formalization/lean/AMR036BoxGeometry.lean`, exact axiom report, deterministic generator | The analytic architecture and headline theorem are not formalized; Aristotle has not been submitted. | Scoped finite-geometry badge active; no headline-formalization badge. |
 | `PEER` | The result is not externally peer reviewed. | No external referee/editorial record | Internal audits are not peer review. | No peer-review claim. |
 
 ## Manuscript integration rows
@@ -87,7 +87,7 @@ novelty classification.
 | Claim ID | Exact repository statement | Evidence | Limitation | Status |
 |---|---|---|---|---|
 | `MS-1` | The integrated TeX is a proof-identical editorial derivative of the corrected Candidate-A Stage-4 source; only five raw hash display blocks became ledger pointers. | `STAGE4-LEDGER`, `MS-TEX-STAGE4`, `MS-TEX`, repository checksum ledger, editorial diff, exact-head CI | Internal editorial-delta classification only; not a proof audit or peer review. | `EDITORIAL_DERIVATIVE_REBUILT_AND_INSPECTED` |
-| `MS-2` | The integrated bibliography is byte-identical to the corrected Stage-4 bibliography and rendered without unresolved citations. | `STAGE4-LEDGER`, `MS-BIB`, repository checksum ledger, PDF preflight | Citation rendering was checked in the accepted exact-head artifact and will be rebuilt on public `main`. | `INTEGRATED_AND_COMPILED` |
+| `MS-2` | The integrated bibliography is byte-identical to the corrected Stage-4 bibliography and rendered without unresolved citations. | `STAGE4-LEDGER`, `MS-BIB`, repository checksum ledger, PDF preflight | Citation rendering was checked in the accepted exact-head artifact and rebuilt successfully on public `main`. | `INTEGRATED_AND_COMPILED` |
 | `MS-3` | The corrected source passed the focused final hostile source re-audit. | `STAGE4-HOSTILE` | Internal source audit only; not external peer review. | `PASS` |
 | `MS-4` | Candidate B is an independent companion and is not used in Candidate A's proof. | `MS-TEX`, `STAGE4-HOSTILE`, `IND` | No Candidate-B manuscript or verifier bundle is integrated. | `SEPARATED` |
 | `MS-5` | The editorial PDF is frozen and passed nine-page visual, text, font, metadata, and privacy preflight. | `paper/manuscript.pdf`, `paper/PDF_PREFLIGHT.md`, repository checksum ledger | Build and presentation evidence only; not proof audit, peer review, or release authorization. | `PASS` |
@@ -144,5 +144,5 @@ AUTHORSHIP: DANNYEXPERIMENTS_APPROVED
 LICENSE: NO_REPOSITORY_WIDE_LICENSE__ALL_RIGHTS_RESERVED
 MATHEMATICAL_VERIFIER_BUNDLE: SANITIZED_PUBLIC_SUBSET_INTEGRATED
 PRIVATE_EVIDENCE: EXCLUDED
-PUBLIC_RELEASE_AUTHORIZED: PENDING_HUMAN_VISIBILITY_APPROVAL
+PUBLIC_RELEASE_AUTHORIZED: YES__IMMUTABLE_RELEASE_PENDING
 ```

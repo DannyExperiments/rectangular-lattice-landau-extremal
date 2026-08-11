@@ -98,7 +98,7 @@ The manuscript does not claim:
 
 The TeX and PDF remain authorless under the established presentation format;
 repository and preferred-citation authorship are recorded as
-`DannyExperiments` in the root `CITATION.cff`. The private-CI PDF is frozen and
-has passed visual, text, font, metadata, and privacy preflight. This source/PDF
-package is not yet a public release, DOI deposit, timestamp claim, or
-publication authorization.
+`DannyExperiments` in the root `CITATION.cff`. The frozen PDF has passed
+private and public-`main` builds plus visual, text, font, metadata, and privacy
+preflight. Public visibility is complete and Version 1.0.0 publication is
+authorized; no DOI, external peer review, or external notice is claimed here.

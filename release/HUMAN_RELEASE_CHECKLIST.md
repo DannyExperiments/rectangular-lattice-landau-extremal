@@ -8,11 +8,11 @@
 - [x] Raw/private evidence excluded from the public candidate.
 - [x] Curated public verifier/data subset privacy-scanned and hashed.
 - [x] Formalization accurately labeled partial.
-- [ ] Publish from a new clean root; never toggle the private evidence repo.
-- [ ] Exact public-candidate PR checks pass.
-- [ ] Human confirms visibility change.
-- [ ] Public-main workflows and anonymous badge checks pass.
-- [ ] Branch protection is active.
+- [x] Publish from a new clean root; never toggle the private evidence repo.
+- [x] Exact public-candidate PR checks pass.
+- [x] Human confirms visibility change.
+- [x] Public-main workflows pass; badge activation is included in the protected closure PR.
+- [x] Branch protection is active with the exact three required checks.
 - [ ] Immutable `v1.0.0` tag/release assets are re-downloaded and hash-verified.
 - [ ] DOI metadata and duplicate checks pass before deposit.
 - [ ] External problem-page notice receives separate approval.

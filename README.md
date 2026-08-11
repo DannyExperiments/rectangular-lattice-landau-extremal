@@ -1,10 +1,8 @@
 # The rectangular-lattice Landau extremal
 
-<!-- Activate only after the corresponding workflows pass on public `main`.
-[![Verify public evidence](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/verify.yml/badge.svg)](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/verify.yml)
-[![PDF build](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/pdf.yml/badge.svg)](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/pdf.yml)
-[![Partial finite-geometry Lean check](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/lean.yml/badge.svg)](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/lean.yml)
--->
+[![Verify public evidence](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/verify.yml)
+[![PDF build](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/pdf.yml)
+[![Partial finite-geometry Lean check](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/lean.yml)
 
 ## Problem and answer
 
@@ -72,9 +70,11 @@ made.
 
 ## Release status
 
-This is a clean-history public candidate assembled from a permanently private
-evidence case. Raw conversations, receipts, private audit packets, and
-unrestricted logs are excluded. Repository authorship follows the established
-`DannyExperiments` convention. No repository-wide reuse license is granted;
-all rights are reserved. Public visibility, immutable release, DOI deposit,
-and external notice remain separate human-approved steps. See [STATUS.md](STATUS.md).
+This is the clean-history public release candidate assembled from a permanently
+private evidence case. Raw conversations, receipts, private audit packets, and
+unrestricted logs are excluded. All three scoped workflows passed on public
+`main`; the Lean badge covers only finite 184-box geometry, not the analytic
+theorem. Repository authorship follows the established `DannyExperiments`
+convention. No repository-wide reuse license is granted; all rights are
+reserved. The immutable Version 1.0.0 release is the next gate; DOI deposit and
+external notice remain separate steps. See [STATUS.md](STATUS.md).

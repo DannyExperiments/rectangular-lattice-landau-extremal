@@ -17,8 +17,10 @@
 | Authorship | `DANNYEXPERIMENTS_APPROVED` | Repository and preferred-citation authorship use the owner's established public convention. |
 | License | `NO_REPOSITORY_WIDE_LICENSE__ALL_RIGHTS_RESERVED` | No reuse license is granted. Third-party publications are not redistributed. |
 | Private evidence | `PERMANENTLY_PRIVATE` | Raw prompts, receipts, source packets, private logs, and superseded artifacts remain outside this tree. |
-| Public-candidate history | `CLEAN_ROOT_REQUIRED` | This tree must be published from a new clean root; the private evidence repository must never be toggled public. |
-| Public release | `PENDING_HUMAN_VISIBILITY_APPROVAL` | Public visibility, tag, release, DOI, and external notice are not yet claimed. |
+| Public-candidate history | `CLEAN_ROOT_PASS` | The sanitized tree is public from a new clean root; the evidence repository remains permanently private. |
+| Public-main CI | `PASS_EXACT_MAIN` | Evidence run `31524836315`, PDF run `31524952952`, and Lean run `31525063843` passed on public `main` commit `e2ce424dca7f9c8c4f405f3d809d866568dc874f`. |
+| Protected main | `PASS` | Pull requests, exact required checks, up-to-date branches, conversation resolution, linear history, and administrator non-bypass are enforced; force pushes and deletions are disabled. |
+| Public release | `V1_RELEASE_AUTHORIZED__PUBLICATION_PENDING` | Visibility and public-main CI passed; immutable tag/assets, DOI, and external notice are not yet claimed. |
 
 ## Exact theorem boundary
 
@@ -36,11 +38,10 @@ provide a certificate-free proof, or solve a second named open problem.
 
 ## Remaining external gates
 
-1. Publish this exact sanitized tree from a new clean root while retaining the
-   full evidence case permanently private.
-2. Run all three workflows on the intended public default branch and activate
-   only the accurately scoped badges.
-3. Confirm branch protection, then create and re-download an immutable
-   `v1.0.0` release with the exact audited assets.
-4. Deposit the exact release to Zenodo only after duplicate and metadata checks.
+1. Merge this public-status and badge closure through protected `main` after all
+   three exact-head workflows pass.
+2. Create and anonymously re-download an immutable `v1.0.0` release with the
+   exact audited assets.
+3. Deposit the exact release to Zenodo only after duplicate and metadata checks.
+4. Add resolving DOI metadata through a separate protected pull request.
 5. Post an external problem-page notice only after separate approval.

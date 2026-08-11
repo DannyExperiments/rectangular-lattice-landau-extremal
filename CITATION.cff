@@ -3,6 +3,7 @@ message: "If you use this research repository, cite it using the metadata below.
 title: "The rectangular-lattice Landau extremal"
 type: software
 version: 1.0.0
+date-released: 2026-08-11
 repository-code: "https://github.com/DannyExperiments/rectangular-lattice-landau-extremal"
 authors:
   - name: "DannyExperiments"

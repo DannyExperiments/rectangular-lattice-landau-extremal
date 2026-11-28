@@ -5,6 +5,14 @@
 [![Partial finite-geometry Lean check](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/rectangular-lattice-landau-extremal/actions/workflows/lean.yml)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21893918-blue.svg)](https://doi.org/10.5281/zenodo.21893918)
 
+## Explore the proof in 3D
+
+![Animated diagram. Lower layer: aspect t. Upper layer: aspect 1/t. Red diagonals have length 1.](visualization/proof.gif)
+
+The two layers show rectangular lattices with sides normalized to unit diagonal. Passing from one layer to the other interchanges the sides. At t = 1 the two normalized cells agree and the theorem gives the unique maximum of the covering derivative. Layer height separates the two views. The analytic inequality establishing maximality is proved in the paper.
+
+[Download the interactive explorer](https://raw.githubusercontent.com/DannyExperiments/rectangular-lattice-landau-extremal/main/visualization/explorer.zip). Unzip and open `explorer.html` in a browser to rotate the view and select a stage. It works offline. [Read the proof](PROBLEM_AND_PROOF.md) · [Paper (PDF)](paper/manuscript.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.21893919)
+
 ## Problem and answer
 
 For (a,b>0) with (a^2+b^2=1), let

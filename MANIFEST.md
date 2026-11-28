@@ -78,6 +78,8 @@ Generated from the clean-history sanitized public candidate. Raw/private evidenc
 - `verification/src/verify_public_evidence.py`
 - `verification/src/verify_release_archive.py`
 - `verification/src/verify_workflows.py`
+- `visualization/explorer.zip`
+- `visualization/proof.gif`
 
 `SHA256SUMS.txt` hashes every regular file except itself. The deterministic
 evidence archive has its own internal manifest and checksum ledger.

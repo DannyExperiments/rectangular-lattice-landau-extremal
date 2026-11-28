@@ -11,7 +11,7 @@
 
 The two layers show rectangular lattices with sides normalized to unit diagonal. Passing from one layer to the other interchanges the sides. At t = 1 the two normalized cells agree and the theorem gives the unique maximum of the covering derivative. Layer height separates the two views. The analytic inequality establishing maximality is proved in the paper.
 
-[Download the interactive explorer](https://raw.githubusercontent.com/DannyExperiments/rectangular-lattice-landau-extremal/main/visualization/explorer.zip). Unzip and open `explorer.html` in a browser to rotate the view and select a stage. It works offline. [Read the proof](PROBLEM_AND_PROOF.md) · [Paper (PDF)](paper/manuscript.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.21893919)
+[Download the interactive explorer](https://raw.githubusercontent.com/DannyExperiments/rectangular-lattice-landau-extremal/main/visualization/explorer.zip). Unzip and open `explorer.html` in a browser to rotate the view and select a stage. It works offline. [View the HTML source](visualization/explorer.html). [Read the proof](PROBLEM_AND_PROOF.md) · [Paper (PDF)](paper/manuscript.pdf) · [Version DOI](https://doi.org/10.5281/zenodo.21893919)
 
 ## Problem and answer
 
